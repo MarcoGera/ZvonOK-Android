@@ -1034,14 +1034,16 @@ function hangupActiveCall() {
 function setDial(value) {
   const input = $("#dialInput");
   input.value = value || "";
-  input.focus();
-  input.setSelectionRange(input.value.length, input.value.length);
+  if (!input.readOnly) {
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
 }
 
 async function callNumber(number) {
   const target = String(number || "").trim();
   if (!target) {
-    $("#dialInput").focus();
+    const di = $("#dialInput"); if (!di.readOnly) di.focus();
     return;
   }
   const account = state.snapshot.account || {};
@@ -1557,14 +1559,31 @@ function bindEvents() {
     if (!button) return;
     const input = $("#dialInput");
     input.value += button.dataset.key;
-    input.focus();
+    if (!input.readOnly) input.focus();
   });
 
   $("#btnBackspace").addEventListener("click", () => {
     const input = $("#dialInput");
     input.value = input.value.slice(0, -1);
-    input.focus();
+    if (!input.readOnly) input.focus();
   });
+
+  // Android/WebView: клавиатура закрывает кнопку вызова на части устройств.
+  // На мобильном приложении номер набирается экранной клавиатурой.
+  const dialInput = $("#dialInput");
+  const isAndroidApp = typeof window.AndroidSip !== "undefined";
+  if (isAndroidApp) {
+    dialInput.readOnly = true;
+    dialInput.setAttribute("inputmode", "none");
+    dialInput.addEventListener("focus", (e) => {
+      e.preventDefault();
+      dialInput.blur();
+    });
+    dialInput.addEventListener("pointerdown", (e) => {
+      // Не даём открыть системную клавиатуру, но оставляем тап без побочных эффектов.
+      e.preventDefault();
+    });
+  }
 
   $("#btnCall").addEventListener("click", () => callNumber($("#dialInput").value));
   $("#btnHangupDial").addEventListener("click", hangupActiveCall);
@@ -1783,7 +1802,7 @@ function bindEvents() {
     if (/^[0-9*#+]$/.test(event.key)) {
       const input = $("#dialInput");
       input.value += event.key;
-      input.focus();
+      if (!input.readOnly) input.focus();
     }
   });
 

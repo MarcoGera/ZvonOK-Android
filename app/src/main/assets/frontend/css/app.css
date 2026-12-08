@@ -619,6 +619,10 @@ a { color: var(--accent); }
   letter-spacing: 1.2px;
   color: var(--text);
 }
+.dialer-display input[readonly] {
+  cursor: default;
+  caret-color: transparent;
+}
 .dialer-display input::placeholder { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted-2); }
 .dialer-display .icon-btn { width: 34px; height: 34px; }
 

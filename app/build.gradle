@@ -11,16 +11,16 @@ android {
         applicationId = "com.zvonok.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 6
+        versionName = "1.0.5"
     }
 
     signingConfigs {
-        create("release") {
-            val props = java.util.Properties()
-            val propsFile = rootProject.file("keystore.properties")
+        release {
+            def props = new Properties()
+            def propsFile = rootProject.file("keystore.properties")
             if (propsFile.exists()) {
-                propsFile.inputStream().use { props.load(it) }
+                propsFile.withInputStream { props.load(it) }
                 storeFile = file(props.getProperty("storeFile"))
                 storePassword = props.getProperty("storePassword")
                 keyAlias = props.getProperty("keyAlias")
@@ -31,15 +31,15 @@ android {
 
     buildTypes {
         release {
-            val propsFile = rootProject.file("keystore.properties")
+            def propsFile = rootProject.file("keystore.properties")
             if (propsFile.exists()) {
-                signingConfig = signingConfigs.getByName("release")
+                signingConfig = signingConfigs.release
             }
-            isMinifyEnabled = false
+            minifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
-            isDebuggable = true
+            debuggable = true
         }
     }
 

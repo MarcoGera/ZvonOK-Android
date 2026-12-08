@@ -31,6 +31,32 @@ class SipBridge(
     private val transferModes = ConcurrentHashMap<Int, String>()
     private var nextId = 1
 
+    private val powerManager get() = context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+    private var proximityWakeLock: android.os.PowerManager.WakeLock? = null
+
+    private fun hasActiveCall(): Boolean = callsById.values.any { c ->
+        val s = c.state
+        // Только установленный разговор/удержание: при входящем до ответа экран должен
+        // оставаться видимым для кнопок Принять/Отклонить.
+        s == Call.State.Connected || s == Call.State.StreamsRunning ||
+            s == Call.State.Updating || s == Call.State.Paused ||
+            s == Call.State.Pausing || s == Call.State.PausedByRemote
+    }
+
+    private fun syncProximityLock() {
+        val need = hasActiveCall()
+        val wl = proximityWakeLock ?: run {
+            if (!powerManager.isWakeLockLevelSupported(android.os.PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) return
+            powerManager.newWakeLock(android.os.PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "ZvonOK:Proximity").apply {
+                setReferenceCounted(false)
+            }.also { proximityWakeLock = it }
+        }
+        try {
+            if (need && !wl.isHeld) wl.acquire() else if (!need && wl.isHeld) wl.release()
+        } catch (_: Exception) {
+        }
+    }
+
     private val historyFile = File(context.filesDir, "calls.jsonl")
     private val notifier = IncomingCallNotifier(context)
     private var registrationCode = 0
@@ -685,6 +711,7 @@ class SipBridge(
     }
 
     private fun emitSnapshot() {
+        syncProximityLock()
         emitEvent("snapshot", snapshot())
     }
 
@@ -872,6 +899,8 @@ class SipBridge(
     fun destroy() {
         notifier.stop()
         if (instance === this) instance = null
+        try { if (proximityWakeLock?.isHeld == true) proximityWakeLock?.release() } catch (_: Exception) {}
+        proximityWakeLock = null
         try {
             core?.removeListener(this)
             core?.stop()
