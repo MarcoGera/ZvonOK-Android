@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <title>ZvonOK — телефония Asterisk</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="icon" type="image/webp" href="emblem.webp">
+  <link rel="apple-touch-icon" href="emblem.webp">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.3 2.2z"/></symbol>
+  <symbol id="i-phone-off" viewBox="0 0 24 24"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.3 2.2z"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M15 10V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 4.2 2.8"/><path d="M5 11a7 7 0 0 0 10.7 6.1M19 11a7 7 0 0 1-.7 3M12 18v3M9 21h6"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></symbol>
+  <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h13M14 4l4 4-4 4"/><path d="M20 16H7M10 12l-4 4 4 4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M13.7 21a2 2 0 0 1-3.4 0"/><path d="M18 8a6 6 0 0 0-9.3-5"/><path d="M6.3 6.3A6 6 0 0 0 6 8c0 7-3 7-3 7h13"/><path d="M18 17v-2.3"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 5.6a9 9 0 1 1-12.8 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M20 4v9a2 2 0 0 1-2 2H4"/><path d="M9 9l-5 6 5 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M4 20v-9a2 2 0 0 1 2-2h14"/><path d="M15 15l5-6-5-6"/></symbol>
+  <symbol id="i-missed" viewBox="0 0 24 24"><path d="M3 3l7 7"/><path d="M10 4v6H4"/><path d="M6.6 14.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V23c0 .6-.4 1-1 1C10.6 24 3 16.4 3 7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7 6-7z"/><path d="M12 9l5 6M17 9l-5 6"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4V9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M5 17h13M9 4v13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-status" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Zvon<span>OK</span></span>
+    </div>
+    <button id="accountBadge" class="account" type="button" title="Статус — онлайн или офлайн">
+      <span class="dot" id="regDot"></span>
+      <span class="account-text" id="accountText">Не подключено</span>
+    </button>
+    <div class="topbar-actions">
+      <button id="btnSettings" class="icon-btn" title="Настройки" aria-label="Настройки">
+        <svg class="icon"><use href="#i-settings"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="history" role="tab">Журнал</button>
+        <button class="tab" data-tab="contacts" role="tab">Контакты</button>
+      </div>
+
+      <div class="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="Поиск по имени или номеру" autocomplete="off">
+      </div>
+
+      <div id="historyFilters" class="chips">
+        <button class="chip active" data-filter="all">Все</button>
+        <button class="chip" data-filter="missed">Пропущенные</button>
+        <button class="chip" data-filter="in">Входящие</button>
+        <button class="chip" data-filter="out">Исходящие</button>
+      </div>
+
+      <div id="listHistory" class="list" role="list"></div>
+
+      <div id="listContacts" class="list hidden" role="list">
+        <button id="btnAddContact" class="add-contact">
+          <svg class="icon"><use href="#i-plus"/></svg> Новый контакт
+        </button>
+        <div id="contactsInner"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <button id="btnClearHistory" class="link-btn">Очистить журнал</button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div id="activeCalls" class="active-calls"></div>
+
+      <div class="dialer card">
+        <div class="dialer-head">
+          <span class="section-title">Набор номера</span>
+          <span id="dialHint" class="dial-hint"></span>
+        </div>
+        <div class="dialer-display">
+          <input id="dialInput" type="text" inputmode="tel" placeholder="Номер или SIP-адрес"
+                 autocomplete="off" spellcheck="false" autocapitalize="off">
+          <button id="btnBackspace" class="icon-btn" title="Удалить" aria-label="Удалить символ">
+            <svg class="icon"><use href="#i-backspace"/></svg>
+          </button>
+        </div>
+        <div class="keypad" id="keypad"></div>
+        <div class="dialer-actions">
+          <button id="btnHangupDial" class="action-btn hangup hidden" type="button" title="Завершить звонок" aria-label="Завершить звонок">
+            <svg class="icon"><use href="#i-phone-off"/></svg>
+            <span>Завершить</span>
+          </button>
+          <button id="btnCall" class="action-btn call" type="button" title="Позвонить" aria-label="Позвонить">
+            <svg class="icon"><use href="#i-phone"/></svg>
+            <span>Позвонить</span>
+          </button>
+        </div>
+        <div class="dialer-utils">
+          <button id="btnDnd" class="util-btn dnd" type="button" title="Не беспокоить — входящие звонки отклоняются" aria-label="Не беспокоить" aria-pressed="false">
+            <svg class="icon"><use href="#i-bell-off"/></svg>
+            <span>DND</span>
+          </button>
+          <button id="btnExit" class="util-btn exit" type="button" title="Выйти из программы" aria-label="Выход">
+            <svg class="icon"><use href="#i-power"/></svg>
+            <span>Выход</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hint">
+        <svg class="icon"><use href="#i-clock"/></svg>
+        <span>История хранится локально в браузере. Перевод: кнопка <b>⇄</b> в карточке звонка.</span>
+      </div>
+    </section>
+  </main>
+
+  <nav id="desktopNav" class="desktop-nav" aria-label="Разделы">
+    <button type="button" data-view="dial" class="active">
+      <svg class="icon"><use href="#i-grid"/></svg><span>Набор</span>
+    </button>
+    <button type="button" data-view="list">
+      <svg class="icon"><use href="#i-clock"/></svg><span>Журнал</span>
+    </button>
+    <button type="button" data-view="contacts">
+      <svg class="icon"><use href="#i-book"/></svg><span>Контакты</span>
+    </button>
+    <button type="button" id="navStatus" data-view="status" title="Статус — онлайн или офлайн">
+      <svg class="icon"><use href="#i-status"/></svg><span id="navStatusText">Статус</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Входящий звонок -->
+<div id="incomingModal" class="modal incoming hidden" role="dialog" aria-modal="true">
+  <div class="incoming-card">
+    <div class="incoming-glow"></div>
+    <div class="incoming-label">Входящий звонок</div>
+    <div class="avatar avatar-xl" id="incomingAvatar">?</div>
+    <div class="incoming-name" id="incomingName">Неизвестный</div>
+    <div class="incoming-number" id="incomingNumber">—</div>
+    <div class="incoming-actions">
+      <button id="btnDecline" class="round-btn decline" title="Отклонить">
+        <svg class="icon"><use href="#i-phone-off"/></svg>
+        <span>Отклонить</span>
+      </button>
+      <button id="btnAnswer" class="round-btn answer" title="Ответить">
+        <svg class="icon"><use href="#i-phone"/></svg>
+        <span>Ответить</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Перевод звонка -->
+<div id="transferModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Перевод звонка</h2>
+      <button class="icon-btn modal-close" data-close="transferModal" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <p class="modal-sub" id="transferSubtitle"></p>
+    <label class="field">
+      <span>Кому перевести</span>
+      <input id="transferNumber" type="text" inputmode="tel" placeholder="Номер или добавочный"
+             autocomplete="off" spellcheck="false">
+    </label>
+    <div class="transfer-options">
+      <button id="btnBlindTransfer" class="btn btn-ghost">
+        <svg class="icon"><use href="#i-transfer"/></svg>
+        <span><b>Слепой перевод</b><small>Сразу соединить с абонентом</small></span>
+      </button>
+      <button id="btnAttendedTransfer" class="btn btn-primary">
+        <svg class="icon"><use href="#i-phone"/></svg>
+        <span><b>С консультацией</b><small>Поговорить и затем соединить</small></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Статус: онлайн / офлайн -->
+<div id="statusModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="statusMenuTitle">
+  <div class="modal-card status-card">
+    <div class="modal-head">
+      <h2 id="statusMenuTitle">Статус</h2>
+      <button class="icon-btn modal-close" data-close="statusModal" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="status-current">
+      <span class="dot off" id="statusMenuDot"></span>
+      <span class="status-current-text">
+        <b id="statusMenuState">Офлайн</b>
+        <small id="statusMenuDetail">Звонки не проходят</small>
+      </span>
+    </div>
+    <div class="status-choices">
+      <button type="button" id="btnGoOnline" class="status-choice">
+        <span class="status-choice-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+        <span class="status-choice-text"><b>Онлайн</b><small>Подключиться и принимать звонки</small></span>
+      </button>
+      <button type="button" id="btnGoOffline" class="status-choice">
+        <span class="status-choice-icon"><svg class="icon"><use href="#i-phone-off"/></svg></span>
+        <span class="status-choice-text"><b>Офлайн</b><small>Отключиться — звонки не проходят</small></span>
+      </button>
+      <button type="button" id="btnStatusSettings" class="status-choice settings">
+        <span class="status-choice-icon"><svg class="icon"><use href="#i-settings"/></svg></span>
+        <span class="status-choice-text"><b>Настройки</b><small>SIP-сервер, звук и вид</small></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Настройки -->
+<div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card modal-wide">
+    <div class="modal-head">
+      <h2>Настройки</h2>
+      <button class="icon-btn modal-close" data-close="settingsModal" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <form id="settingsForm">
+      <div class="settings-status" id="settingsStatus"></div>
+
+      <h3 class="form-section">Подключение к Asterisk</h3>
+      <div class="form-grid">
+        <label class="field span-2">
+          <span>Сервер (IP или домен)</span>
+          <input id="setHost" type="text" placeholder="192.168.1.10" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Порт</span>
+          <input id="setPort" type="number" min="1" max="65535" placeholder="5060">
+        </label>
+        <label class="field">
+          <span>Транспорт</span>
+          <select id="setTransport">
+            <option value="udp">UDP</option>
+            <option value="tcp">TCP</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Логин (номер)</span>
+          <input id="setUser" type="text" placeholder="1001" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Auth ID (если отличается)</span>
+          <input id="setAuthId" type="text" placeholder="1001" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input id="setPassword" type="password" placeholder="Пароль" autocomplete="new-password">
+        </label>
+        <label class="field">
+          <span>Домен / Realm</span>
+          <input id="setDomain" type="text" placeholder="Как у сервера" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Отображаемое имя</span>
+          <input id="setDisplay" type="text" placeholder="Иван" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Локальный SIP-порт (0 — любой)</span>
+          <input id="setLocalPort" type="number" min="0" max="65535" placeholder="0">
+        </label>
+      </div>
+
+      <h3 class="form-section">Звук</h3>
+      <div class="form-grid">
+        <label class="field">
+          <span>Микрофон</span>
+          <select id="setMic"></select>
+        </label>
+        <label class="field">
+          <span>Динамик</span>
+          <select id="setSpk"></select>
+        </label>
+        <label class="field span-2">
+          <span>Громкость звонка: <b id="ringVolumeLabel">60%</b></span>
+          <input id="setRingVolume" type="range" min="0" max="100" value="60">
+        </label>
+        <label class="check span-2">
+          <input id="setRingEnabled" type="checkbox">
+          <span>Проигрывать звук звонка и гудки</span>
+        </label>
+        <button type="button" id="btnRefreshDevices" class="btn btn-ghost span-2">
+          <svg class="icon"><use href="#i-refresh"/></svg> Обновить устройства
+        </button>
+        <button type="button" id="btnTestRing" class="btn btn-ghost span-2">
+          <svg class="icon"><use href="#i-volume"/></svg> Проверить звук
+        </button>
+      </div>
+      <p id="audioWarning" class="form-note hidden">
+        Микрофон не найден — звонки будут без звука. Подключите микрофон и нажмите
+        «Обновить устройства».
+      </p>
+
+      <h3 class="form-section">Вид</h3>
+      <div class="form-grid">
+        <div class="field span-2">
+          <span>Цвет клиента</span>
+          <div class="color-row" id="accentColors">
+            <button type="button" class="color-dot" data-color="#38bdf8" style="background:#38bdf8" aria-label="Голубой"></button>
+            <button type="button" class="color-dot" data-color="#22c55e" style="background:#22c55e" aria-label="Зелёный"></button>
+            <button type="button" class="color-dot" data-color="#a78bfa" style="background:#a78bfa" aria-label="Фиолетовый"></button>
+            <button type="button" class="color-dot" data-color="#f59e0b" style="background:#f59e0b" aria-label="Оранжевый"></button>
+            <button type="button" class="color-dot" data-color="#f43f5e" style="background:#f43f5e" aria-label="Красный"></button>
+            <input id="setAccentColor" class="color-custom" type="color" value="#38bdf8" aria-label="Свой цвет">
+          </div>
+        </div>
+        <label class="field span-2">
+          <span>Прозрачность окна: <b id="opacityLabel">100%</b></span>
+          <span class="opacity-row"><input id="setOpacity" type="range" min="40" max="100" value="100"></span>
+        </label>
+        <label class="check span-2 desktop-only">
+          <input id="setStartWithWindows" type="checkbox">
+          <span>Запускать при запуске Windows</span>
+        </label>
+        <label class="check span-2 desktop-only">
+          <input id="setShowOnIncoming" type="checkbox">
+          <span>Показывать окно поверх других при входящем звонке</span>
+        </label>
+      </div>
+
+      <h3 class="form-section">Поведение</h3>
+      <div class="form-grid">
+        <label class="check span-2">
+          <input id="setAutoAnswer" type="checkbox">
+          <span>Автоответ на входящие звонки</span>
+        </label>
+        <label class="field">
+          <span>Задержка автоответа, сек</span>
+          <input id="setAutoAnswerDelay" type="number" min="0" max="30">
+        </label>
+        <label class="check span-2">
+          <input id="setNotifications" type="checkbox">
+          <span>Показывать уведомления о звонках</span>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btnDisconnect" class="btn btn-danger-ghost">Отключиться</button>
+        <button type="submit" class="btn btn-primary">
+          <svg class="icon"><use href="#i-check"/></svg> Сохранить и подключиться
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Контакт -->
+<div id="contactModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="contactModalTitle">Новый контакт</h2>
+      <button class="icon-btn modal-close" data-close="contactModal" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <form id="contactForm">
+      <label class="field">
+        <span>Имя</span>
+        <input id="contactName" type="text" placeholder="Иван Петров" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Номер</span>
+        <input id="contactNumber" type="text" inputmode="tel" placeholder="1002" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Заметка</span>
+        <input id="contactNote" type="text" placeholder="Отдел продаж" autocomplete="off">
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="btnDeleteContact" class="btn btn-danger-ghost hidden">Удалить</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
+
